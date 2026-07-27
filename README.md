@@ -28,7 +28,27 @@ python3 create_event.py \
 | `--description` | não | Notas/descrição |
 | `--all-day` | não | Marca o evento como dia inteiro |
 | `--alarm` | não | Lembrete em minutos antes do evento (ex: `30`) |
+| `--rrule` | não | Regra de recorrência RFC 5545, sem o prefixo `RRULE:` (ex: `FREQ=MONTHLY;BYDAY=1FR` para toda primeira sexta-feira do mês) |
 | `--output` | não | Caminho do arquivo `.ics` gerado (padrão: `event.ics`) |
+
+### Fusos horários
+
+Se `--start`/`--end` não incluir o offset de fuso (ex: `-03:00`), o horário é interpretado no fuso do
+computador onde o script roda. Para garantir o horário correto, inclua sempre o offset explícito,
+por exemplo `2026-08-07T06:00-03:00` para 6h da manhã em Feira de Santana (BRT, UTC-3).
+
+### Exemplo: evento recorrente mensal
+
+```bash
+python3 create_event.py \
+  --title "Missa do Sagrado Coração de Jesus" \
+  --start "2026-08-07T06:00-03:00" \
+  --duration 60 \
+  --location "Igreja dos Capuchinhos, Feira de Santana" \
+  --rrule "FREQ=MONTHLY;BYDAY=1FR" \
+  --alarm 60 \
+  --output missa_sagrado_coracao.ics
+```
 
 ## Importando no iPhone
 

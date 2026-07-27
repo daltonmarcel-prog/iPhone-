@@ -48,6 +48,7 @@ def build_ics(
     description: str | None,
     all_day: bool,
     alarm_minutes: int | None,
+    rrule: str | None,
 ) -> str:
     now = datetime.now(timezone.utc)
     uid = f"{uuid.uuid4()}@iphone-calendar-events"
@@ -70,6 +71,9 @@ def build_ics(
         lines.append(f"DTEND:{to_ics_datetime(end)}")
 
     lines.append(f"SUMMARY:{escape_text(title)}")
+
+    if rrule:
+        lines.append(f"RRULE:{rrule}")
 
     if location:
         lines.append(f"LOCATION:{escape_text(location)}")
@@ -121,6 +125,13 @@ def main() -> None:
         help="Lembrete em minutos antes do evento (ex: 30)",
     )
     parser.add_argument(
+        "--rrule",
+        help=(
+            "Regra de recorrencia no formato RFC 5545, sem o prefixo 'RRULE:' "
+            "(ex: 'FREQ=MONTHLY;BYDAY=1FR' para toda primeira sexta-feira do mes)"
+        ),
+    )
+    parser.add_argument(
         "--output",
         default="event.ics",
         help="Caminho do arquivo .ics de saida (padrao: event.ics)",
@@ -142,6 +153,7 @@ def main() -> None:
         description=args.description,
         all_day=args.all_day,
         alarm_minutes=args.alarm,
+        rrule=args.rrule,
     )
 
     with open(args.output, "w", newline="") as f:
